@@ -1,0 +1,17 @@
+# Copy to .github/workflows/announce-releases.yml in your repo.
+name: Announce releases
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: visiansystems/feedkeeping-release-announcer@v1
+        with:
+          api-key: ${{ secrets.FEEDKEEPING_KEY }}
+          platforms: linkedin,x,threads,bluesky
+          message: "{repo} {tag} is out: {name}\n\n{notes}\n\n{url}"
+          options: '{"linkedin": {"first_comment": "Changelog: https://github.com/${{ github.repository }}/releases"}}'
