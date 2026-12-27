@@ -12,6 +12,6 @@ jobs:
       - uses: visiansystems/feedkeeping-release-announcer@v1
         with:
           api-key: ${{ secrets.FEEDKEEPING_KEY }}
-          platforms: linkedin,x,threads,bluesky
+          platforms: linkedin,x,bluesky,mastodon
           message: "{repo} {tag} is out: {name}\n\n{notes}\n\n{url}"
           options: '{"linkedin": {"first_comment": "Changelog: https://github.com/${{ github.repository }}/releases"}}'

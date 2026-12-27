@@ -45,7 +45,7 @@ const fillAll = (v) => typeof v === "string" ? fill(v) : Array.isArray(v) ? v.ma
   : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fillAll(x)])) : v;
 
 const platforms = env("FK_PLATFORMS").split(",").map((s) => s.trim()).filter(Boolean);
-if (!platforms.length) fail("Set `platforms`, e.g. linkedin,x,threads.");
+if (!platforms.length) fail("Set `platforms`, e.g. linkedin,x,bluesky.");
 
 const body = { caption, platforms, profile: env("FK_PROFILE", "default") };
 if (env("FK_OPTIONS")) {

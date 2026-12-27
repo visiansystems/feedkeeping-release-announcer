@@ -1,6 +1,6 @@
 # Feedkeeping Release Announcer
 
-A GitHub Action that announces each new release of your project on LinkedIn, X, Threads, Bluesky, Mastodon, Facebook, Discord, Telegram, Slack and more, through [Feedkeeping](https://feedkeeping.com).
+A GitHub Action that announces each new release of your project on LinkedIn, X, Bluesky, Mastodon, Discord, Telegram, Slack and Dev.to, through [Feedkeeping](https://feedkeeping.com).
 
 ```
 widget v2.1.0 is out: Faster exports
@@ -31,7 +31,7 @@ jobs:
       - uses: visiansystems/feedkeeping-release-announcer@v1
         with:
           api-key: ${{ secrets.FEEDKEEPING_KEY }}
-          platforms: linkedin,x,threads,bluesky
+          platforms: linkedin,x,bluesky,mastodon
 ```
 
 Publish a release and it is posted to every network you listed. The job summary shows a link to each live post.
@@ -41,7 +41,7 @@ Publish a release and it is posted to every network you listed. The job summary 
 | Input | Default | |
 |---|---|---|
 | `api-key` | | **Required.** Your Feedkeeping API key, from a secret. |
-| `platforms` | | **Required.** Comma-separated: `linkedin`, `x`, `threads`, `bluesky`, `mastodon`, `facebook`, `discord`, `telegram`, `slack`, `devto`, … |
+| `platforms` | | **Required.** Comma-separated: `linkedin`, `x`, `bluesky`, `mastodon`, `discord`, `telegram`, `slack`, `devto` (`threads` and `facebook` are waiting for the networks' approval, so most accounts can't connect them yet) |
 | `message` | `{repo} {tag} is out: {name}\n\n{url}` | The post text. Placeholders: `{repo}`, `{name}`, `{tag}`, `{url}`, `{notes}`. |
 | `profile` | `default` | Which Feedkeeping brand posts it. |
 | `options` | | Per-network settings as JSON (placeholders work here too), e.g. `{"linkedin": {"first_comment": "Docs: https://…"}, "x": {"caption": "Shorter text for X"}}`. [All fields](https://feedkeeping.com/docs#per-network-fields). |
@@ -66,7 +66,7 @@ The step fails when the API rejects the request or every network fails, so you n
 - uses: visiansystems/feedkeeping-release-announcer@v1
   with:
     api-key: ${{ secrets.FEEDKEEPING_KEY }}
-    platforms: linkedin,x,threads,mastodon,discord
+    platforms: linkedin,x,bluesky,mastodon,discord
     profile: acme
     message: "{repo} {tag}: {name}\n\n{notes}\n\n{url}"
     options: |

@@ -1,5 +1,5 @@
 name: Feedkeeping Release Announcer
-description: Announce a GitHub release on LinkedIn, X, Threads, Bluesky, Mastodon, Discord and more through Feedkeeping.
+description: Announce a GitHub release on LinkedIn, X, Bluesky, Mastodon, Discord and more through Feedkeeping.
 author: Visian Systems
 branding:
   icon: send
@@ -10,7 +10,7 @@ inputs:
     description: Feedkeeping API key. Store it as a repository secret.
     required: true
   platforms:
-    description: Comma-separated networks, e.g. "linkedin,x,threads,bluesky".
+    description: Comma-separated networks, e.g. "linkedin,x,bluesky,mastodon".
     required: true
   message:
     description: >
@@ -22,7 +22,7 @@ inputs:
     required: false
     default: default
   options:
-    description: Per-network settings as JSON, e.g. {"linkedin":{"first_comment":"Docs: https://…"}}.
+    description: 'Per-network settings as JSON, e.g. {"linkedin":{"first_comment":"Docs: https://…"}}.'
     required: false
     default: ""
   require-approval:
